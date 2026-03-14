@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>football club seletor</title>
+  </head>
+  <body style="display: flex; justify-content: center; margin: 0; height: 100vh; gap: 20px; text-align: center;">
+    <div>
+      <label for="team">Home Team</label><br>
+      <select name="hometeam" id="home">
+        <option value="" id="">select home team</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="team2">Away team</label><br>
+      <select name="awayteam" id="away">
+        <option value="" id="">select away team</option>
+      </select>
+    </div>
+
+    <script>
+      const team = [
+        "Arsenal",
+        "Chelsea",
+        "Man City",
+        "Aston Villa",
+        "PSG",
+        "Liverpool",
+        "Man Utd",
+        "Notteham",
+        "Newcastle",
+        "Leverkus",
+        "Bayern",
+        "Real Madrid",
+      ];
+
+      const away = document.getElementById("away");
+      const home = document.getElementById("home");
+
+      function teamSelected() {
+        for (let i = 0; i < team.length; i++) {
+          let optn = team[i];
+          let teamOption = document.createElement("option");
+          teamOption.textContent = optn;
+          teamOption.value = optn;
+          away.appendChild(teamOption);
+          // home.appendChild(teamOption);
+        }
+      }
+
+      function team2Selected() {
+        for (let i = 0; i < team.length; i++) {
+          let optn = team[i];
+          let teamOption = document.createElement("option");
+          teamOption.textContent = optn;
+          teamOption.value = optn;
+          // away.appendChild(teamOption);
+          home.appendChild(teamOption);
+        }
+      }
+
+      function removeOption() {
+        let choosenValue = document.getElementById("home").value;
+
+        for (let i = 0; i < away.options.length; i++) {
+          if (away.options[i].value === choosenValue) {
+            away.remove(i);
+            break;
+          }
+        }
+      }
+      home.addEventListener("change", removeOption);
+
+      function returnTeam() {
+        away.innerHTML = " "; 
+        for (let i = 0; i < team.length; i++) {
+          let optn = team[i];
+          let teamOption = document.createElement("option");
+          teamOption.textContent = optn;
+          teamOption.value = optn;
+          away.appendChild(teamOption);
+          // home.appendChild(teamOption);
+        }
+        let choosenValue = document.getElementById("home").value;
+
+        for (let i = 0; i < away.options.length; i++) {
+          if (away.options[i].value === choosenValue) {
+            away.remove(i);
+            break;
+          } else{
+            away.options[i].value === team[i]
+          }
+        }
+      }
+      home.addEventListener("change", returnTeam);
+      teamSelected();
+      team2Selected();
+    </script>
+  </body>
+</html>
